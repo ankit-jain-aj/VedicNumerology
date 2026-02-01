@@ -1,0 +1,58 @@
+.dasha-highlight-grid {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dasha-highlight-grid .grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0.75rem;
+  background: #1a1a2e;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.dasha-highlight-grid .grid-row {
+  display: flex;
+  gap: 4px;
+}
+
+.dasha-highlight-grid .grid-cell {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: #252540;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.dasha-highlight-grid .grid-cell.empty {
+  color: #8888a0;
+  opacity: 1;
+}
+
+/* Base digits - white; only additional digits get dasha colors */
+.dasha-highlight-grid .grid-cell .digit.base {
+  color: #ffffff;
+}
+
+.dasha-highlight-grid .grid-cell .digit.mahadasha {
+  color: #ff6b8a !important;
+}
+
+.dasha-highlight-grid .grid-cell .digit.antardasha {
+  color: #64b5f6 !important;
+}
+
+.dasha-highlight-grid .grid-cell .digit.pratyantardasha {
+  color: #81c784 !important;
+}

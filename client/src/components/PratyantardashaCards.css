@@ -1,0 +1,84 @@
+.pratyantardasha-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pratyantardasha-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.pratyantardasha-card {
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pratyantardasha-card:hover {
+  border-color: var(--text-muted);
+}
+
+.pratyantardasha-card.current-card {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.pratyantardasha-card .card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pratyantardasha-card .card-planet {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pratyantardasha-card.current-card .card-planet {
+  color: var(--accent);
+}
+
+.pratyantardasha-card .card-days {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.pratyantardasha-card .card-dates {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.pratyantardasha-card .card-grid {
+  display: flex;
+  justify-content: center;
+}
+
+.pratyantardasha-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.pratyantardasha-legend .legend-item.mahadasha {
+  color: var(--accent);
+}
+
+.pratyantardasha-legend .legend-item.antardasha {
+  color: #4fc3f7;
+}
+
+.pratyantardasha-legend .legend-item.pratyantardasha {
+  color: #66bb6a;
+}

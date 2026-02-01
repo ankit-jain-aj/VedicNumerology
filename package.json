@@ -1,0 +1,17 @@
+{
+  "name": "vedic-numerology",
+  "version": "1.0.0",
+  "description": "Full-stack Vedic Numerology web application",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "client": "cd client && npm start",
+    "server": "cd server && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start"
+  }
+}

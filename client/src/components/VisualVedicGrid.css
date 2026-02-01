@@ -1,0 +1,75 @@
+.visual-vedic-grid {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 1rem;
+  background: var(--bg-dark);
+  border-radius: 8px;
+}
+
+.grid-row {
+  display: flex;
+  gap: 4px;
+}
+
+/* Cells: neutral background only - never highlight the cell */
+.visual-vedic-grid .grid-cell {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: var(--bg-card) !important;
+  border: 2px solid var(--border) !important;
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.visual-vedic-grid .grid-cell.empty {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* Digit-only highlighting - color the digit text only, never the cell */
+.visual-vedic-grid .grid-cell .digit.birth-number {
+  color: var(--accent) !important;
+  font-weight: 700;
+  background: none !important;
+}
+
+.visual-vedic-grid .grid-cell .digit.destiny-number {
+  color: #4fc3f7 !important;
+  font-weight: 700;
+  background: none !important;
+}
+
+.visual-vedic-grid .grid-cell .digit.birth-and-destiny {
+  color: var(--accent) !important;
+  font-weight: 700;
+  background: none !important;
+}
+
+.grid-legend {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.legend-item.birth {
+  color: var(--accent);
+}
+
+.legend-item.destiny {
+  color: #4fc3f7;
+}

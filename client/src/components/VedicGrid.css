@@ -1,0 +1,10 @@
+.vedic-grid {
+  margin: 0;
+  padding: 1rem;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 1.25rem;
+  background: var(--bg-dark);
+  border-radius: 8px;
+  white-space: pre;
+  overflow-x: auto;
+}

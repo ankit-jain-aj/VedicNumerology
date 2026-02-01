@@ -1,0 +1,133 @@
+.mahadasha-table-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mahadasha-cycle-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cycle-nav-btn {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cycle-nav-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cycle-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cycle-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 0.75rem;
+  background: var(--bg-dark);
+  color: var(--text-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.data-table .current-row {
+  background: var(--accent-soft) !important;
+}
+
+.data-table .current-row td {
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.data-table .clickable-row {
+  cursor: pointer;
+}
+
+.data-table .past-row td {
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.data-table .future-row td {
+  color: #8a9bc0;
+  opacity: 0.85;
+}
+
+.data-table .future-row:hover td {
+  opacity: 1;
+}
+
+.data-table .future-row.selected-row {
+  background: rgba(138, 155, 192, 0.08);
+}
+
+.data-table .future-row.selected-row td {
+  color: #8a9bc0;
+  opacity: 0.95;
+}
+
+.data-table .past-row:hover td {
+  opacity: 0.8;
+}
+
+.data-table .past-row.selected-row {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.data-table .past-row.selected-row td {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.data-table .selected-row:not(.current-row) {
+  background: rgba(79, 195, 247, 0.15);
+}
+
+.data-table .selected-row:not(.current-row) td {
+  color: #4fc3f7;
+}
+
+.data-table.pratyantardasha-table .grid-column-header {
+  min-width: 120px;
+}
+
+.data-table.pratyantardasha-table .grid-cell-td {
+  min-width: 100px;
+}

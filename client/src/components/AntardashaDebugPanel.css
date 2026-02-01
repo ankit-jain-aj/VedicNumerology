@@ -1,0 +1,52 @@
+.antardasha-debug-panel {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.antardasha-debug-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.antardasha-debug-formula {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.antardasha-debug-context {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.antardasha-debug-table-wrap {
+  overflow-x: auto;
+}
+
+.antardasha-debug-table {
+  width: 100%;
+  font-size: 0.8rem;
+  border-collapse: collapse;
+}
+
+.antardasha-debug-table th,
+.antardasha-debug-table td {
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.antardasha-debug-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.antardasha-debug-table .debug-current {
+  background: var(--accent-soft);
+}
