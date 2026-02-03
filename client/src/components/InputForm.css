@@ -6,6 +6,26 @@
   margin-bottom: 2rem;
 }
 
+.input-form-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.input-form-row .form-row {
+  margin-bottom: 0;
+  flex: 1 1 180px;
+  min-width: 160px;
+}
+
+.input-form-row .submit-btn {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 0.75rem 1.5rem;
+}
+
 .form-row {
   margin-bottom: 1.25rem;
 }

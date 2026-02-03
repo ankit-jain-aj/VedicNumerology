@@ -14,11 +14,11 @@ const { generatePdf } = require('../services/pdfService');
  */
 router.post('/calculate', (req, res) => {
   try {
-    const { dateOfBirth, asOfDate, debug } = req.body;
+    const { dateOfBirth, fullName, asOfDate, debug } = req.body;
     if (!dateOfBirth) {
       return res.status(400).json({ error: 'dateOfBirth is required (DD/MM/YYYY)' });
     }
-    const report = computeFullReport(dateOfBirth, asOfDate, !!debug);
+    const report = computeFullReport(dateOfBirth, asOfDate, !!debug, fullName || '');
     res.json(report);
   } catch (err) {
     res.status(400).json({ error: err.message || 'Invalid input' });
@@ -32,11 +32,11 @@ router.post('/calculate', (req, res) => {
  */
 router.post('/export-pdf', async (req, res) => {
   try {
-    const { dateOfBirth, asOfDate } = req.body;
+    const { dateOfBirth, fullName, asOfDate } = req.body;
     if (!dateOfBirth) {
       return res.status(400).json({ error: 'dateOfBirth is required (DD/MM/YYYY)' });
     }
-    const report = computeFullReport(dateOfBirth, asOfDate);
+    const report = computeFullReport(dateOfBirth, asOfDate, false, fullName || '');
     const pdfBuffer = await generatePdf(report);
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader(

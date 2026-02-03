@@ -8,6 +8,7 @@ const {
   toDate,
   getBirthNumber,
   getDestinyNumber,
+  getNameNumbers,
   getMahadashas,
   getCurrentMahadasha,
   getAntardashasForMahadasha,
@@ -36,10 +37,12 @@ function getAsOfDate(asOfDateStr) {
  * @param {string} dobStr - Date of birth DD/MM/YYYY
  * @param {string} [asOfDateStr] - As-of date DD/MM/YYYY (default: today)
  * @param {boolean} [debug] - Include Antardasha formula breakdown for debugging
+ * @param {string} [fullName] - Full name for Chaldean name number calculation
  * @returns {Object}
  */
-function computeFullReport(dobStr, asOfDateStr, debug = false) {
+function computeFullReport(dobStr, asOfDateStr, debug = false, fullName = '') {
   const { day, month, year } = parseDate(dobStr);
+  const nameNumbers = fullName ? getNameNumbers(fullName) : null;
   const dob = toDate(day, month, year);
   const asOfDate = getAsOfDate(asOfDateStr);
 
@@ -49,7 +52,11 @@ function computeFullReport(dobStr, asOfDateStr, debug = false) {
   const mahadashasRaw = getMahadashas(dob, birthNumber);
   const currentMahadasha = getCurrentMahadasha(mahadashasRaw, asOfDate);
 
-  const baseGrid = getBaseGridFromDOB(day, month, year);
+  let baseGrid = getBaseGridFromDOB(day, month, year);
+  if (nameNumbers?.fullNameNumber >= 1 && nameNumbers.fullNameNumber <= 9) {
+    baseGrid = { ...baseGrid };
+    baseGrid[nameNumbers.fullNameNumber] = (baseGrid[nameNumbers.fullNameNumber] || 0) + 1;
+  }
   const baseGridText = formatGridAsText(baseGrid);
 
   // Build full tree: each mahadasha with antardashas, each antardasha with pratyantardashas + grid
@@ -154,10 +161,12 @@ function computeFullReport(dobStr, asOfDateStr, debug = false) {
   return {
     input: {
       dateOfBirth: dobStr,
+      fullName: fullName || null,
       asOfDate: asOfDateStr || formatDateForOutput(asOfDate),
     },
     birthNumber,
     destinyNumber,
+    nameNumbers,
     baseGrid,
     baseGridText,
     mahadashas,

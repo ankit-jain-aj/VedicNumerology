@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import MahadashaTable from './MahadashaTable';
 import AntardashaTable from './AntardashaTable';
 import PratyantardashaCards from './PratyantardashaCards';
+import GridAnalysis from './GridAnalysis';
 import CollapsibleSection from './CollapsibleSection';
 import { parseGridFromText } from '../utils/vedicUtils';
 import './ReportDisplay.css';
@@ -9,10 +10,12 @@ import './ReportDisplay.css';
 function ReportDisplay({ report }) {
   const [selectedMahadasha, setSelectedMahadasha] = useState(null);
   const [selectedAntardasha, setSelectedAntardasha] = useState(null);
+  const [selectedPratyantardasha, setSelectedPratyantardasha] = useState(null);
 
   useEffect(() => {
     setSelectedMahadasha(null);
     setSelectedAntardasha(null);
+    setSelectedPratyantardasha(null);
   }, [report?.input?.dateOfBirth]);
 
   const displayMahadasha = selectedMahadasha || report.mahadashas?.find((m) => m.isCurrent) || report.mahadashas?.[0];
@@ -26,16 +29,28 @@ function ReportDisplay({ report }) {
     selectedAntardasha && displayAntardashas.some((a) => a.year === selectedAntardasha.year && a.planet === selectedAntardasha.planet)
       ? selectedAntardasha
       : displayAntardashas.find((a) => a.isCurrent) || displayAntardashas[0];
+
   const displayPratyantardashas =
     displayAntardasha?.pratyantardashas || report.pratyantardashas || [];
+
+  useEffect(() => {
+    if (selectedPratyantardasha && displayPratyantardashas.length > 0) {
+      const found = displayPratyantardashas.some(
+        (p) => p.planet === selectedPratyantardasha.planet && p.startDate === selectedPratyantardasha.startDate
+      );
+      if (!found) setSelectedPratyantardasha(null);
+    }
+  }, [displayPratyantardashas, selectedPratyantardasha]);
 
   const handleSelectMahadasha = (m) => {
     setSelectedMahadasha(m);
     setSelectedAntardasha(null);
+    setSelectedPratyantardasha(null);
   };
 
   const handleSelectAntardasha = (a) => {
     setSelectedAntardasha(a);
+    setSelectedPratyantardasha(null);
   };
 
   return (
@@ -78,7 +93,19 @@ function ReportDisplay({ report }) {
             mahadashaNumber={displayMahadasha?.number}
             antardashaNumber={displayAntardasha?.number}
             baseGrid={report.baseGrid ?? (report.vedicGrid?.base ? parseGridFromText(report.vedicGrid.base) : null)}
+            fullNameNumber={report.nameNumbers?.fullNameNumber}
+            selectedPratya={selectedPratyantardasha}
+            onSelectPratya={setSelectedPratyantardasha}
           />
+          <CollapsibleSection title="Grid Analysis" defaultOpen={true}>
+            <GridAnalysis
+              selectedPratya={selectedPratyantardasha}
+              mahadashaNumber={displayMahadasha?.number}
+              antardashaNumber={displayAntardasha?.number}
+              baseGrid={report.baseGrid ?? (report.vedicGrid?.base ? parseGridFromText(report.vedicGrid.base) : null)}
+              fullNameNumber={report.nameNumbers?.fullNameNumber}
+            />
+          </CollapsibleSection>
         </CollapsibleSection>
       )}
     </div>

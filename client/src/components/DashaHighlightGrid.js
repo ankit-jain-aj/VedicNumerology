@@ -17,6 +17,7 @@ function DashaHighlightGrid({
   mahadashaNumber,
   antardashaNumber,
   pratyantardashaNumber,
+  fullNameNumber,
 }) {
   const grid = gridCounts && typeof gridCounts === 'object'
     ? { ...EMPTY_GRID, ...gridCounts }
@@ -29,6 +30,7 @@ function DashaHighlightGrid({
     const count = grid[n] ?? 0;
     const baseCount = base ? (base[n] ?? 0) : count;
     const isEmpty = count === 0;
+    const isNameNumber = fullNameNumber != null && n === fullNameNumber;
 
     const digitStr = String(n);
     const addOrder = [];
@@ -40,11 +42,17 @@ function DashaHighlightGrid({
     if (isEmpty) {
       content = 'X';
     } else if (!base || addOrder.length === 0) {
-      content = digitStr.repeat(count);
+      const parts = [];
+      for (let i = 0; i < count; i++) {
+        const nameClass = isNameNumber && i === 0 ? ' name-number-dasha' : '';
+        parts.push(<span key={i} className={`digit${nameClass}`}>{digitStr}</span>);
+      }
+      content = parts;
     } else {
       const parts = [];
       for (let i = 0; i < baseCount; i++) {
-        parts.push(<span key={`b-${i}`} className="digit base">{digitStr}</span>);
+        const nameClass = isNameNumber && i === 0 ? ' name-number-dasha' : '';
+        parts.push(<span key={`b-${i}`} className={`digit base${nameClass}`}>{digitStr}</span>);
       }
       addOrder.forEach((type, idx) => {
         parts.push(

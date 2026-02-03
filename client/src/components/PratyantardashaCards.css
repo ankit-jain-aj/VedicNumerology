@@ -1,7 +1,13 @@
 .pratyantardasha-cards-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
+}
+
+.pratyantardasha-hint {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .pratyantardasha-cards {
@@ -25,6 +31,16 @@
 .pratyantardasha-card.current-card {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.pratyantardasha-card.selected-card {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  background: var(--bg-card);
+}
+
+.pratyantardasha-card[role="button"] {
+  cursor: pointer;
 }
 
 .pratyantardasha-card .card-header {
@@ -68,6 +84,8 @@
   font-size: 0.85rem;
   color: var(--text-muted);
   padding-top: 0.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
   border-top: 1px solid var(--border);
 }
 
@@ -81,4 +99,8 @@
 
 .pratyantardasha-legend .legend-item.pratyantardasha {
   color: #66bb6a;
+}
+
+.pratyantardasha-legend .legend-item.name-number {
+  color: #ffb300;
 }

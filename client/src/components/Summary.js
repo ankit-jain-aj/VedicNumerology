@@ -45,6 +45,28 @@ function Summary({ report }) {
             <span className="summary-label">Destiny Number</span>
             <span className="summary-value">{destinyNumber ?? '—'}</span>
           </div>
+          {report.nameNumbers && report.input?.fullName && (
+            <>
+              <div className="summary-item">
+                <span className="summary-label">Name Number (First Name)</span>
+                <span className="summary-value">
+                  {report.nameNumbers.firstNameNumber != null ? `${report.nameNumbers.firstName} → ${report.nameNumbers.firstNameNumber}` : '—'}
+                </span>
+              </div>
+              <div className="summary-item">
+                <span className="summary-label">Name Number (Last Name)</span>
+                <span className="summary-value">
+                  {report.nameNumbers.lastNameNumber != null ? `${report.nameNumbers.lastName} → ${report.nameNumbers.lastNameNumber}` : '—'}
+                </span>
+              </div>
+              <div className="summary-item">
+                <span className="summary-label">Name Number (Full Name)</span>
+                <span className="summary-value">
+                  {report.nameNumbers.fullNameNumber != null ? `${report.input.fullName} → ${report.nameNumbers.fullNameNumber}` : '—'}
+                </span>
+              </div>
+            </>
+          )}
         </div>
         <div className="summary-column summary-center">
           <div className="summary-item">
@@ -97,6 +119,7 @@ function Summary({ report }) {
             baseGridText={report.vedicGrid?.base}
             birthNumber={report.birthNumber}
             destinyNumber={destinyNumber}
+            fullNameNumber={report.nameNumbers?.fullNameNumber}
           />
         </div>
       </div>

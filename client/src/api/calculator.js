@@ -4,25 +4,37 @@
 
 const API_BASE = '/api';
 
-export async function calculateReport(dateOfBirth) {
+async function parseJsonResponse(res) {
+  const text = await res.text();
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch {
+    const msg = text?.includes('Proxy error') || text?.includes('ECONNREFUSED')
+      ? 'Cannot connect to server. Make sure the backend is running on http://localhost:5000'
+      : (text || 'Invalid response from server');
+    throw new Error(msg);
+  }
+}
+
+export async function calculateReport(dateOfBirth, fullName = '') {
   const res = await fetch(`${API_BASE}/calculate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ dateOfBirth }),
+    body: JSON.stringify({ dateOfBirth, fullName: fullName || '' }),
   });
-  const data = await res.json();
+  const data = await parseJsonResponse(res);
   if (!res.ok) throw new Error(data.error || 'Calculation failed');
   return data;
 }
 
-export async function exportPdf(dateOfBirth) {
+export async function exportPdf(dateOfBirth, fullName = '') {
   const res = await fetch(`${API_BASE}/export-pdf`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ dateOfBirth }),
+    body: JSON.stringify({ dateOfBirth, fullName: fullName || '' }),
   });
   if (!res.ok) {
-    const data = await res.json();
+    const data = await parseJsonResponse(res);
     throw new Error(data.error || 'PDF export failed');
   }
   const blob = await res.blob();

@@ -3,6 +3,7 @@
  */
 
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const calculatorRoutes = require('./routes/calculator');
 
@@ -17,6 +18,17 @@ app.use('/api', calculatorRoutes);
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
+
+// Serve React app in production (Cloud Run, etc.)
+const staticDir = path.join(__dirname, '../public');
+const fs = require('fs');
+if (fs.existsSync(staticDir)) {
+  app.use(express.static(staticDir));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(staticDir, 'index.html'));
+  });
+}
 
 async function start() {
   try {

@@ -1,0 +1,95 @@
+.grid-analysis-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.grid-analysis-placeholder {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin: 0;
+}
+
+.grid-analysis-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.grid-analysis-title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+  flex: 1;
+  min-width: 200px;
+}
+
+.grid-analysis-grid-preview {
+  flex-shrink: 0;
+}
+
+.grid-analysis-grid-preview .dasha-highlight-grid {
+  transform: scale(0.85);
+  transform-origin: top left;
+}
+
+.grid-analysis-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.grid-analysis-content .analysis-block h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.grid-analysis-content .analysis-block p,
+.grid-analysis-content .analysis-block ul {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.grid-analysis-content .planes-list,
+.grid-analysis-content .yog-list,
+.grid-analysis-content .combo-list,
+.grid-analysis-content .remedies-list {
+  padding-left: 1.25rem;
+}
+
+.grid-analysis-content .planes-list li {
+  margin-bottom: 0.35rem;
+}
+
+.grid-analysis-content .yog-item,
+.grid-analysis-content .combo-list li,
+.grid-analysis-content .remedies-list li {
+  margin-bottom: 0.5rem;
+}
+
+.grid-analysis-content .yog-raj {
+  color: #2e7d32;
+}
+
+.grid-analysis-content .yog-vish {
+  color: #c62828;
+}
+
+.grid-analysis-content .yog-virodhi {
+  color: #e65100;
+}
+
+.interpretation-text {
+  font-style: italic;
+}

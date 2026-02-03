@@ -399,6 +399,56 @@ function addDashaToGrid(baseCounts, mahadashaNum, antardashaNum, pratyantardasha
 }
 
 /**
+ * Chaldean numerology letter-to-number mapping (1-8, 9 is sacred/unused)
+ * 1: A,I,J,Q,Y | 2: B,K,R | 3: C,G,L,S | 4: D,M,T | 5: E,H,N,X | 6: U,V,W | 7: O,Z | 8: F,P
+ */
+const CHALDEAN_MAP = {
+  A: 1, I: 1, J: 1, Q: 1, Y: 1,
+  B: 2, K: 2, R: 2,
+  C: 3, G: 3, L: 3, S: 3,
+  D: 4, M: 4, T: 4,
+  E: 5, H: 5, N: 5, X: 5,
+  U: 6, V: 6, W: 6,
+  O: 7, Z: 7,
+  F: 8, P: 8,
+};
+
+/**
+ * Calculate Chaldean name number from a string (letters only, case-insensitive)
+ * @param {string} name - Name or part of name
+ * @returns {number|null} Single digit 1-9, or null if no valid letters
+ */
+function getChaldeanNameNumber(name) {
+  if (!name || typeof name !== 'string') return null;
+  let sum = 0;
+  for (const char of name.toUpperCase()) {
+    const val = CHALDEAN_MAP[char];
+    if (val) sum += val;
+  }
+  if (sum === 0) return null;
+  return reduceToSingleDigit(sum);
+}
+
+/**
+ * Get name numbers for first name, last name, and full name (Chaldean)
+ * @param {string} fullName - Full name as entered
+ * @returns {{firstName: string, lastName: string, firstNameNumber: number|null, lastNameNumber: number|null, fullNameNumber: number|null}}
+ */
+function getNameNumbers(fullName) {
+  const trimmed = (fullName || '').trim();
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  const firstName = words[0] || '';
+  const lastName = words.length > 1 ? words[words.length - 1] : '';
+  return {
+    firstName,
+    lastName,
+    firstNameNumber: firstName ? getChaldeanNameNumber(firstName) : null,
+    lastNameNumber: lastName && lastName !== firstName ? getChaldeanNameNumber(lastName) : null,
+    fullNameNumber: trimmed ? getChaldeanNameNumber(trimmed) : null,
+  };
+}
+
+/**
  * Format grid as plain text
  * Layout: 3-1-9 / 6-7-5 / 2-8-4
  * Numbers repeated if count > 1, X if absent
@@ -419,6 +469,7 @@ module.exports = {
   reduceToSingleDigit,
   getBirthNumber,
   getDestinyNumber,
+  getNameNumbers,
   parseDate,
   toDate,
   formatDate,

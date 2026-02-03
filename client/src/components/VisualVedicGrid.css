@@ -59,9 +59,24 @@
   background: none !important;
 }
 
+/* Name number - amber/gold, distinct from birth (accent) and destiny (blue) */
+.visual-vedic-grid .grid-cell .digit.name-number,
+.visual-vedic-grid .grid-cell .digit.birth-name,
+.visual-vedic-grid .grid-cell .digit.destiny-name,
+.visual-vedic-grid .grid-cell .digit.birth-destiny-name,
+.summary-grid-col .visual-vedic-grid .grid-cell .digit.name-number,
+.summary-grid-col .visual-vedic-grid .grid-cell .digit.birth-name,
+.summary-grid-col .visual-vedic-grid .grid-cell .digit.destiny-name,
+.summary-grid-col .visual-vedic-grid .grid-cell .digit.birth-destiny-name {
+  color: #ffb300 !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+}
+
 .grid-legend {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.25rem;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
@@ -72,4 +87,8 @@
 
 .legend-item.destiny {
   color: #4fc3f7;
+}
+
+.legend-item.name {
+  color: #ffb300;
 }

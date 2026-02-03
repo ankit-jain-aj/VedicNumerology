@@ -10,11 +10,11 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const handleCalculate = async (dateOfBirth) => {
+  const handleCalculate = async (dateOfBirth, fullName = '') => {
     setLoading(true);
     setError(null);
     try {
-      const result = await calculateReport(dateOfBirth);
+      const result = await calculateReport(dateOfBirth, fullName);
       setReport(result);
     } catch (err) {
       setError(err.message || 'Calculation failed');
@@ -29,7 +29,7 @@ function App() {
     setLoading(true);
     setError(null);
     try {
-      await exportPdf(report.input.dateOfBirth);
+      await exportPdf(report.input.dateOfBirth, report.input?.fullName || '');
     } catch (err) {
       setError(err.message || 'PDF export failed');
     } finally {

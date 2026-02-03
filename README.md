@@ -43,6 +43,14 @@ npm run build
 npm start
 ```
 
+### Deploy to Google Cloud Run
+
+See [DEPLOY.md](DEPLOY.md) for full instructions. Quick deploy:
+
+```bash
+gcloud run deploy vedic-numerology --source . --region us-central1 --allow-unauthenticated
+```
+
 ### PostgreSQL Setup (Optional)
 
 1. Create database:

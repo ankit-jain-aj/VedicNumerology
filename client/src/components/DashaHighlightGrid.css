@@ -56,3 +56,8 @@
 .dasha-highlight-grid .grid-cell .digit.pratyantardasha {
   color: #81c784 !important;
 }
+
+/* Name number - amber, one instance per cell */
+.dasha-highlight-grid .grid-cell .digit.name-number-dasha {
+  color: #ffb300 !important;
+}
