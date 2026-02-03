@@ -1,8 +1,14 @@
 # Release Notes
 
+Release notes are maintained here and tagged in Git (`v1.0.0`, `v1.1.0`, …).  
+Google Cloud Run revisions are labeled with `version=vX-X-X` (e.g. `v1-1-0` for v1.1.0).
+
+---
+
 ## v1.1.0 (Current)
 
-**Deployed:** Google Cloud Run, region `asia-south1` (Mumbai, India)
+**Git tag:** `v1.1.0`  
+**Deployed:** Google Cloud Run, region `asia-south1` (Mumbai, India). Service label: `version=v1-1-0`
 
 ### Changes
 
@@ -14,6 +20,7 @@
 
 ## v1.0.0
 
+**Git tag:** `v1.0.0` (optional; initial commit was before tagging)  
 **Deployed:** Google Cloud Run (initial deploy)
 
 ### Features
