@@ -378,8 +378,8 @@ function getBaseGridFromDOB(day, month, year) {
 }
 
 /**
- * Add Mahadasha, Antardasha, Pratyantardasha to grid
- * Do not double-add if Antardasha = Pratyantardasha
+ * Add Mahadasha, Antardasha, Pratyantardasha to grid.
+ * Always adds one digit per level so each can be shown with its own colour (maha, anta, pratya).
  * @param {Object} baseCounts
  * @param {number} mahadashaNum
  * @param {number} antardashaNum
@@ -389,12 +389,8 @@ function getBaseGridFromDOB(day, month, year) {
 function addDashaToGrid(baseCounts, mahadashaNum, antardashaNum, pratyantardashaNum) {
   const counts = { ...baseCounts };
   counts[mahadashaNum] = (counts[mahadashaNum] || 0) + 1;
-  if (antardashaNum === pratyantardashaNum) {
-    counts[antardashaNum] = (counts[antardashaNum] || 0) + 1;
-  } else {
-    counts[antardashaNum] = (counts[antardashaNum] || 0) + 1;
-    counts[pratyantardashaNum] = (counts[pratyantardashaNum] || 0) + 1;
-  }
+  counts[antardashaNum] = (counts[antardashaNum] || 0) + 1;
+  counts[pratyantardashaNum] = (counts[pratyantardashaNum] || 0) + 1;
   return counts;
 }
 

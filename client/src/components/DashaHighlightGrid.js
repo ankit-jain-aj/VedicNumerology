@@ -36,7 +36,7 @@ function DashaHighlightGrid({
     const addOrder = [];
     if (n === mahadashaNumber) addOrder.push('mahadasha');
     if (n === antardashaNumber) addOrder.push('antardasha');
-    if (n === pratyantardashaNumber && n !== antardashaNumber) addOrder.push('pratyantardasha');
+    if (n === pratyantardashaNumber) addOrder.push('pratyantardasha');
 
     let content;
     if (isEmpty) {

@@ -33,13 +33,13 @@ From the project root:
 cd "c:\Users\ankit\OneDrive\STUDY\APPS\VedicNumerology"
 
 # Build and push the image, then deploy
-gcloud run deploy vedic-numerology --source . --region us-central1 --allow-unauthenticated
+gcloud run deploy vedic-numerology --source . --region asia-south1 --allow-unauthenticated
 ```
 
 - `--source .` builds from the Dockerfile in the current folder
 - `--allow-unauthenticated` lets anyone access the app (no login)
 
-When prompted for the region, you can pick one near you (e.g. `us-central1`, `asia-south1` for India).
+Region is set to **asia-south1** (Mumbai, India) for lower latency in India.
 
 ### Option B: Deploy using Cloud Build config
 
@@ -70,7 +70,7 @@ git commit -m "Your changes"
 git push
 
 # Redeploy
-gcloud run deploy vedic-numerology --source . --region us-central1 --allow-unauthenticated
+gcloud run deploy vedic-numerology --source . --region asia-south1 --allow-unauthenticated
 ```
 
 ## Optional: Connect to GitHub for automatic deploys
@@ -84,4 +84,4 @@ gcloud run deploy vedic-numerology --source . --region us-central1 --allow-unaut
 
 - **Port**: Cloud Run expects the app to listen on `PORT` (default 8080). The server is already configured for this.
 - **Cold starts**: The first request after inactivity may take a few seconds.
-- **Region**: Use a region close to you for better latency.
+- **Region**: Deployment uses asia-south1 (Mumbai, India).

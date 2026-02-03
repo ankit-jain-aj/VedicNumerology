@@ -1,6 +1,6 @@
 {
   "name": "vedic-numerology",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Full-stack Vedic Numerology web application",
   "private": true,
   "workspaces": [
