@@ -1,43 +1,27 @@
 /**
- * Calculator API client
+ * Calculator client
+ *
+ * All calculations run in the browser, so the app works as a static site
+ * (GitHub Pages, Vercel, or embedded on any website) with no backend.
  */
 
-const API_BASE = '/api';
-
-async function parseJsonResponse(res) {
-  const text = await res.text();
-  try {
-    return text ? JSON.parse(text) : {};
-  } catch {
-    const msg = text?.includes('Proxy error') || text?.includes('ECONNREFUSED')
-      ? 'Cannot connect to server. Make sure the backend is running on http://localhost:5000'
-      : (text || 'Invalid response from server');
-    throw new Error(msg);
-  }
-}
+import { computeFullReport } from '../engine/calculationService';
 
 export async function calculateReport(dateOfBirth, fullName = '') {
-  const res = await fetch(`${API_BASE}/calculate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ dateOfBirth, fullName: fullName || '' }),
-  });
-  const data = await parseJsonResponse(res);
-  if (!res.ok) throw new Error(data.error || 'Calculation failed');
-  return data;
+  if (!dateOfBirth) throw new Error('dateOfBirth is required (DD/MM/YYYY)');
+  try {
+    return computeFullReport(dateOfBirth, undefined, false, fullName || '');
+  } catch (err) {
+    throw new Error(err.message || 'Calculation failed');
+  }
 }
 
 export async function exportPdf(dateOfBirth, fullName = '') {
-  const res = await fetch(`${API_BASE}/export-pdf`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ dateOfBirth, fullName: fullName || '' }),
-  });
-  if (!res.ok) {
-    const data = await parseJsonResponse(res);
-    throw new Error(data.error || 'PDF export failed');
-  }
-  const blob = await res.blob();
+  const report = await calculateReport(dateOfBirth, fullName);
+  // Load pdf-lib only when the user exports, to keep the initial bundle small
+  const { generatePdf } = await import('../engine/pdfService');
+  const bytes = await generatePdf(report);
+  const blob = new Blob([bytes], { type: 'application/pdf' });
   const url = window.URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

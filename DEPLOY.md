@@ -85,3 +85,15 @@ gcloud run deploy vedic-numerology --source . --region asia-south1 --allow-unaut
 - **Port**: Cloud Run expects the app to listen on `PORT` (default 8080). The server is already configured for this.
 - **Cold starts**: The first request after inactivity may take a few seconds.
 - **Region**: Deployment uses asia-south1 (Mumbai, India).
+
+---
+
+# Static hosting (GitHub Pages, Vercel, or your own website)
+
+All calculations (and PDF export) run in the browser (`client/src/engine/`), so no backend is needed.
+
+- **GitHub Pages:** in the repo go to **Settings → Pages → Source: GitHub Actions**. Every push to `main` runs `.github/workflows/deploy-pages.yml` and publishes to `https://<user>.github.io/VedicNumerology/`.
+- **Vercel:** `vercel.json` builds the client and serves `client/build`.
+- **Your website:** run `npm run build` and upload the contents of `client/build/` to any folder (asset paths are relative), or embed the hosted page with an `<iframe>`.
+
+Note: `client/src/engine/` is an ES-module copy of `server/src/utils` + `server/src/services`. If you change a formula, change it in both places (or drop the server if you no longer use Cloud Run).
